@@ -3,6 +3,57 @@ import { Calendar, MapPin, Users } from 'lucide-react';
 import { MarkHighlight } from './ScrollChoreography';
 import { event } from '../data/event';
 
+// Video Teaser Card Component with fallback
+const VideoTeaserCard = ({ videoSrc, posterSrc }: { videoSrc: string; posterSrc: string }) => {
+  const [hasError, setHasError] = useState(false);
+  const [posterError, setPosterError] = useState(false);
+
+  return (
+    <div className="relative aspect-video lg:aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#261447] shadow-2xl bg-cosmic-surface">
+      {!hasError ? (
+        <>
+          {/* Video with poster - autoplays and loops */}
+          <video
+            src={videoSrc}
+            poster={!posterError ? posterSrc : undefined}
+            autoPlay
+            loop
+            muted
+            playsInline
+            onError={() => setHasError(true)}
+            className="w-full h-full object-cover"
+          >
+            <track kind="captions" />
+          </video>
+          {/* Hidden image to detect poster error */}
+          <img
+            src={posterSrc}
+            alt=""
+            className="hidden"
+            onError={() => setPosterError(true)}
+          />
+        </>
+      ) : (
+        /* Fallback UI when video is missing */
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-cosmic-surface">
+          <div className="text-center space-y-4 p-6">
+            <div className="w-20 h-20 mx-auto rounded-full bg-electric-violet/20 border-2 border-electric-violet flex items-center justify-center">
+              <svg className="w-10 h-10 text-acid-lime" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+            <div>
+              <p className="text-slate-50 font-semibold text-lg">Watch QUBIX Teaser</p>
+              <p className="text-slate-400 text-sm mt-1">Event Promo Video</p>
+            </div>
+            <div className="text-xs text-slate-500 uppercase tracking-wider">TEASER_REEL</div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
 export const Hero = () => {
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
@@ -44,9 +95,9 @@ export const Hero = () => {
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Column - Content */}
-          <div className="space-y-8">
+        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-8 lg:gap-12 items-start lg:items-center">
+          {/* Left Column - Content (order-1 on mobile, order-1 on desktop) */}
+          <div className="space-y-6 lg:space-y-8 order-1 w-full">
             {/* Presented By Badge */}
             <div className="inline-flex items-center px-4 py-2 bg-electric-violet/20 border border-electric-violet/50 rounded-full">
               <span className="text-sm text-electric-violet font-medium uppercase tracking-wide">
@@ -118,22 +169,12 @@ export const Hero = () => {
             </div>
           </div>
 
-          {/* Right Column - Video Stage */}
-          <div className="relative">
-            <div className="relative aspect-[9/16] lg:aspect-[4/5] rounded-2xl overflow-hidden border-2 border-electric-violet/30 shadow-2xl">
-              {/* Video with poster - autoplays and loops */}
-              <video
-                src={event.heroMedia.teaserVideo.path}
-                poster={event.heroMedia.posterImage}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover"
-              >
-                <track kind="captions" />
-              </video>
-            </div>
+          {/* Right Column - Video Stage (order-2 on mobile, order-2 on desktop) */}
+          <div className="relative order-2 w-full">
+            <VideoTeaserCard
+              videoSrc={event.heroMedia.teaserVideo.path}
+              posterSrc={event.heroMedia.posterImage}
+            />
             {/* Glow Effect */}
             <div className="absolute -inset-4 bg-electric-violet/20 blur-3xl -z-10 rounded-full" />
           </div>
