@@ -66,7 +66,7 @@ export const event: EventInfo = {
       path: '/media/video/qubix-teaser.mp4',
       slot: 'HERO_REEL_SLOT',
     },
-    posterImage: '/media/video/qubix-poster.webp',
+    posterImage: '', // No poster - video will show first frame
   },
   tracks: [
     {

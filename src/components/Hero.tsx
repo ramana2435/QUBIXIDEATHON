@@ -12,13 +12,14 @@ const VideoTeaserCard = ({ videoSrc, posterSrc }: { videoSrc: string; posterSrc:
       {/* Video with poster - autoplays and loops */}
       <video
         src={videoSrc}
-        poster={posterSrc}
+        poster={posterSrc || undefined}
         autoPlay
         loop
         muted
         playsInline
         preload="auto"
         onError={() => setHasError(true)}
+        onLoadedData={() => setHasError(false)}
         className="w-full h-full object-cover"
         style={{ display: hasError ? 'none' : 'block' }}
       >
