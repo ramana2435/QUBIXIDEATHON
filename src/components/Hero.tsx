@@ -6,35 +6,27 @@ import { event } from '../data/event';
 // Video Teaser Card Component with fallback
 const VideoTeaserCard = ({ videoSrc, posterSrc }: { videoSrc: string; posterSrc: string }) => {
   const [hasError, setHasError] = useState(false);
-  const [posterError, setPosterError] = useState(false);
 
   return (
     <div className="relative aspect-video lg:aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#261447] shadow-2xl bg-cosmic-surface">
-      {!hasError ? (
-        <>
-          {/* Video with poster - autoplays and loops */}
-          <video
-            src={videoSrc}
-            poster={!posterError ? posterSrc : undefined}
-            autoPlay
-            loop
-            muted
-            playsInline
-            onError={() => setHasError(true)}
-            className="w-full h-full object-cover"
-          >
-            <track kind="captions" />
-          </video>
-          {/* Hidden image to detect poster error */}
-          <img
-            src={posterSrc}
-            alt=""
-            className="hidden"
-            onError={() => setPosterError(true)}
-          />
-        </>
-      ) : (
-        /* Fallback UI when video is missing */
+      {/* Video with poster - autoplays and loops */}
+      <video
+        src={videoSrc}
+        poster={posterSrc}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        onError={() => setHasError(true)}
+        className="w-full h-full object-cover"
+        style={{ display: hasError ? 'none' : 'block' }}
+      >
+        <track kind="captions" />
+      </video>
+      
+      {/* Fallback UI only when video fails to load */}
+      {hasError && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-cosmic-surface">
           <div className="text-center space-y-4 p-6">
             <div className="w-20 h-20 mx-auto rounded-full bg-electric-violet/20 border-2 border-electric-violet flex items-center justify-center">
