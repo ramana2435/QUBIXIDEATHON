@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Calendar, MapPin, Users } from 'lucide-react';
-import { MediaSlot } from './MediaSlot';
+import { MarkHighlight } from './ScrollChoreography';
 import { event } from '../data/event';
 
 export const Hero = () => {
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-  const [videoLoaded, setVideoLoaded] = useState(false);
 
   useEffect(() => {
     const calculateCountdown = () => {
@@ -28,12 +27,8 @@ export const Hero = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const handlePlayVideo = () => {
-    setVideoLoaded(true);
-  };
-
   return (
-    <section className="relative min-h-screen pt-32 pb-20 overflow-hidden bg-cosmic-dark">
+    <section className="relative min-h-screen pt-24 pb-20 overflow-hidden z-10">
       {/* Cosmic Grid Background */}
       <div className="absolute inset-0 opacity-20">
         <div
@@ -61,14 +56,14 @@ export const Hero = () => {
 
             {/* Main Title */}
             <div className="space-y-4">
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-acid-lime tracking-tight leading-none">
+              <h1 className="text-5xl sm:text-6xl lg:text-8xl font-bold text-acid-lime tracking-tight leading-none">
                 {event.name}
               </h1>
-              <p className="text-xl sm:text-2xl lg:text-3xl text-slate-300 font-light">
-                {event.tagline.split(' — ')[0]}
+              <p className="text-2xl sm:text-3xl lg:text-4xl text-slate-300 font-light leading-tight">
+                <MarkHighlight accent="lime">{event.tagline.split(' — ')[0]}</MarkHighlight>
               </p>
-              <p className="text-base sm:text-lg text-electric-violet font-semibold">
-                {event.tagline.split(' — ')[1]}
+              <p className="text-lg sm:text-xl text-electric-violet font-semibold">
+                <MarkHighlight accent="violet">{event.tagline.split(' — ')[1]}</MarkHighlight>
               </p>
             </div>
 
@@ -123,39 +118,21 @@ export const Hero = () => {
             </div>
           </div>
 
-          {/* Right Column - Video/Poster Stage */}
+          {/* Right Column - Video Stage */}
           <div className="relative">
             <div className="relative aspect-[9/16] lg:aspect-[4/5] rounded-2xl overflow-hidden border-2 border-electric-violet/30 shadow-2xl">
-              {!videoLoaded ? (
-                <>
-                  {/* Poster Thumbnail */}
-                  <MediaSlot
-                    src={event.heroMedia.posterImage}
-                    alt="QUBIX Ideathon Poster"
-                    slot="POSTER_SLOT"
-                    className="w-full h-full"
-                  />
-                  {/* Play Button Overlay */}
-                  <button
-                    onClick={handlePlayVideo}
-                    className="absolute inset-0 flex items-center justify-center bg-cosmic-dark/40 hover:bg-cosmic-dark/60 transition-all duration-300 group"
-                    aria-label="Play teaser video"
-                  >
-                    <div className="w-20 h-20 rounded-full bg-acid-lime/90 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <div className="w-0 h-0 border-t-8 border-t-transparent border-l-12 border-l-cosmic-dark border-b-8 border-b-transparent ml-1" />
-                    </div>
-                  </button>
-                </>
-              ) : (
-                <video
-                  src={event.heroMedia.teaserVideo.path}
-                  controls
-                  autoPlay
-                  className="w-full h-full object-cover"
-                >
-                  <track kind="captions" />
-                </video>
-              )}
+              {/* Video with poster - autoplays and loops */}
+              <video
+                src={event.heroMedia.teaserVideo.path}
+                poster={event.heroMedia.posterImage}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              >
+                <track kind="captions" />
+              </video>
             </div>
             {/* Glow Effect */}
             <div className="absolute -inset-4 bg-electric-violet/20 blur-3xl -z-10 rounded-full" />

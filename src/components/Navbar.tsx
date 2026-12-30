@@ -42,29 +42,29 @@ export const Navbar = () => {
         }`}
       >
         <div className="container mx-auto px-6">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-24">
             {/* Logo Section */}
-            <div className="flex items-center gap-2 sm:gap-4">
+            <div className="flex items-center gap-3 sm:gap-5">
               <MediaSlot
                 src={event.institutionalLogos.gnu.path}
                 alt="GNU"
                 slot={event.institutionalLogos.gnu.slot}
                 aspectRatio="aspect-video"
-                className="w-12 sm:w-16 h-auto"
+                className="w-20 sm:w-28 h-auto"
               />
               <MediaSlot
                 src={event.institutionalLogos.uicsa.path}
                 alt="UICSA"
                 slot={event.institutionalLogos.uicsa.slot}
                 aspectRatio="aspect-video"
-                className="w-12 sm:w-16 h-auto"
+                className="w-20 sm:w-28 h-auto"
               />
               <MediaSlot
                 src={event.institutionalLogos.nexora.path}
                 alt="NEXORA"
                 slot={event.institutionalLogos.nexora.slot}
                 aspectRatio="aspect-video"
-                className="w-12 sm:w-16 h-auto"
+                className="w-20 sm:w-28 h-auto"
               />
             </div>
 

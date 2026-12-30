@@ -10,7 +10,7 @@ export const TeamSection = () => {
   };
 
   return (
-    <section id="team" className="border-b border-cosmic-border py-20 bg-cosmic-dark">
+    <section id="team" className="border-b border-cosmic-border py-20 relative z-10">
       <div className="container mx-auto px-6">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold text-slate-50 mb-4">Organizing Team</h2>

@@ -1,57 +1,90 @@
+import { RevealOnScroll, SkillPill, MarkHighlight } from './ScrollChoreography';
 import { event } from '../data/event';
 
 export const TracksSection = () => {
   return (
-    <section id="tracks" className="border-b border-cosmic-border py-20 bg-cosmic-dark">
+    <section id="tracks" className="border-b border-cosmic-border py-20 relative z-10">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-slate-50 mb-4">Event Tracks</h2>
+        <RevealOnScroll className="text-center mb-12">
+          <h2 className="text-4xl font-bold text-slate-50 mb-4">
+            <MarkHighlight accent="lime">Event Tracks</MarkHighlight>
+          </h2>
           <p className="text-slate-300">
-            {event.keyMetrics.tracks} AI-focused tracks across {event.keyMetrics.venues} venues
+            {event.keyMetrics.tracks} <MarkHighlight accent="violet">AI-focused tracks</MarkHighlight> across {event.keyMetrics.venues} venues
           </p>
-        </div>
+        </RevealOnScroll>
 
         <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
           {event.tracks.map((track, idx) => (
-            <div
-              key={track.id}
-              className="group bg-cosmic-surface border border-cosmic-border rounded-xl p-8 hover:border-electric-violet hover:shadow-xl hover:shadow-electric-violet/20 transition-all duration-300 hover:-translate-y-2"
-              style={{
-                animation: `fadeInScale 0.6s ease-out ${idx * 0.15}s both`,
-              }}
-            >
-              <div className="flex items-start gap-6">
-                {/* Track Number */}
-                <div className="flex-shrink-0">
-                  <div className="w-16 h-16 rounded-xl bg-electric-violet/20 border-2 border-electric-violet flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <span className="text-3xl font-bold text-electric-violet">{track.number}</span>
+            <RevealOnScroll key={track.id} delay={idx * 100}>
+              <div
+                className="group bg-cosmic-surface border border-cosmic-border rounded-xl p-8 hover:border-electric-violet hover:shadow-xl hover:shadow-electric-violet/20 transition-all duration-300 hover:-translate-y-2"
+              >
+                <div className="flex items-start gap-6">
+                  {/* Track Number */}
+                  <div className="flex-shrink-0">
+                    <div className="w-16 h-16 rounded-xl bg-electric-violet/20 border-2 border-electric-violet flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                      <span className="text-3xl font-bold text-electric-violet">{track.number}</span>
+                    </div>
                   </div>
-                </div>
 
-                {/* Track Content */}
-                <div className="flex-1 space-y-3">
-                  <h3 className="text-2xl font-bold text-acid-lime group-hover:text-electric-violet transition-colors duration-300">
-                    {track.title}
-                  </h3>
-                  {track.subtitle && (
-                    <p className="text-sm text-slate-400 italic border-l-2 border-electric-violet/50 pl-3">
-                      {track.subtitle}
-                    </p>
-                  )}
-                  <div className="flex items-center gap-2 text-sm">
-                    <span className="px-3 py-1 bg-cosmic-dark border border-cosmic-border rounded-full text-electric-violet">
-                      📍 {track.venue}
-                    </span>
+                  {/* Track Content */}
+                  <div className="flex-1 space-y-3">
+                    <h3 className="text-2xl font-bold text-acid-lime group-hover:text-electric-violet transition-colors duration-300">
+                      {track.title}
+                    </h3>
+                    {track.subtitle && (
+                      <p className="text-sm text-slate-400 italic border-l-2 border-electric-violet/50 pl-3">
+                        {track.subtitle}
+                      </p>
+                    )}
+                    <div className="flex items-center gap-2 text-sm">
+                      <span className="px-3 py-1 bg-cosmic-dark border border-cosmic-border rounded-full text-electric-violet">
+                        📍 {track.venue}
+                      </span>
+                    </div>
+                    <p className="text-slate-300 leading-relaxed">{track.description}</p>
+                    
+                    {/* Tech Stack Pills */}
+                    <div className="flex flex-wrap gap-2 pt-2">
+                      {track.id === 'tech-ai' && (
+                        <>
+                          <SkillPill label="AI/ML" variant="primary" />
+                          <SkillPill label="Automation" variant="primary" />
+                          <SkillPill label="IoT" variant="default" />
+                        </>
+                      )}
+                      {track.id === 'management-ai' && (
+                        <>
+                          <SkillPill label="Business AI" variant="accent" />
+                          <SkillPill label="Sustainability" variant="primary" />
+                          <SkillPill label="Startups" variant="default" />
+                        </>
+                      )}
+                      {track.id === 'agriculture-ai' && (
+                        <>
+                          <SkillPill label="Smart Farming" variant="accent" />
+                          <SkillPill label="Precision AG" variant="primary" />
+                          <SkillPill label="Crop AI" variant="default" />
+                        </>
+                      )}
+                      {track.id === 'healthcare-ai' && (
+                        <>
+                          <SkillPill label="Medical AI" variant="primary" />
+                          <SkillPill label="Diagnostics" variant="accent" />
+                          <SkillPill label="Clinical ML" variant="default" />
+                        </>
+                      )}
+                    </div>
                   </div>
-                  <p className="text-slate-300 leading-relaxed">{track.description}</p>
                 </div>
               </div>
-            </div>
+            </RevealOnScroll>
           ))}
         </div>
 
         {/* Key Metrics Banner */}
-        <div className="mt-16 max-w-4xl mx-auto">
+        <RevealOnScroll delay={400} className="mt-16 max-w-4xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
               { label: 'Days', value: event.keyMetrics.days },
@@ -68,27 +101,8 @@ export const TracksSection = () => {
               </div>
             ))}
           </div>
-        </div>
+        </RevealOnScroll>
       </div>
-
-      <style>{`
-        @keyframes fadeInScale {
-          from {
-            opacity: 0;
-            transform: scale(0.95);
-          }
-          to {
-            opacity: 1;
-            transform: scale(1);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          [style*="animation"] {
-            animation: none !important;
-          }
-        }
-      `}</style>
     </section>
   );
 };

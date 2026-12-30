@@ -49,15 +49,15 @@ export const event: EventInfo = {
   venueDetails: '1 Auditorium + 4 Department Labs',
   institutionalLogos: {
     gnu: {
-      path: '/media/logos/gnu.png',
+      path: '/media/logos/gnu-logo.jpg',
       slot: 'GNU_LOGO_SLOT',
     },
     nexora: {
-      path: '/media/logos/nexora.png',
+      path: '/media/logos/nexora-logo.jpg',
       slot: 'NEXORA_LOGO_SLOT',
     },
     uicsa: {
-      path: '/media/logos/uicsa.png',
+      path: '/media/logos/uicsa-logo.jpg',
       slot: 'UICSA_LOGO_SLOT',
     },
   },
