@@ -46,7 +46,7 @@ export const event: EventInfo = {
     venues: 5,
     finalistTeams: 20,
   },
-  venueDetails: '1 Auditorium + 4 Department Labs',
+  venueDetails: 'Shaheed Bhagat Singh Auditorium + UICSA Department Labs in PG Block',
   institutionalLogos: {
     gnu: {
       path: '/media/logos/gnu-logo.jpg',

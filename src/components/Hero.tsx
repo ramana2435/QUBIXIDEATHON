@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Calendar, MapPin, Users } from 'lucide-react';
+import { Calendar, MapPin } from 'lucide-react';
 import { MarkHighlight } from './ScrollChoreography';
 import { event } from '../data/event';
 
@@ -184,10 +184,6 @@ export const Hero = () => {
               <div className="flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-electric-violet" />
                 <span>{event.venueDetails}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Users className="w-5 h-5 text-electric-violet" />
-                <span>{event.keyMetrics.finalistTeams} Teams</span>
               </div>
             </div>
 
