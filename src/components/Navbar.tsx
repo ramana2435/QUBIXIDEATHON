@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Users, Calendar, Award, Briefcase, Target } from 'lucide-react';
 import { MediaSlot } from './MediaSlot';
+import { HorizontalIconDock, type DockIconItem } from './HorizontalIconDock';
 import { event } from '../data/event';
 
 export const Navbar = () => {
@@ -23,6 +24,40 @@ export const Navbar = () => {
     { label: 'Team', href: '#team' },
   ];
 
+  // Icon Dock Items
+  const dockItems: DockIconItem[] = [
+    {
+      id: 'tracks',
+      label: 'Tracks',
+      href: '#tracks',
+      icon: <Target className="w-5 h-5" />,
+    },
+    {
+      id: 'speakers',
+      label: 'Speakers',
+      href: '#speakers',
+      icon: <Users className="w-5 h-5" />,
+    },
+    {
+      id: 'schedule',
+      label: 'Schedule',
+      href: '#schedule',
+      icon: <Calendar className="w-5 h-5" />,
+    },
+    {
+      id: 'sponsors',
+      label: 'Sponsors',
+      href: '#sponsors',
+      icon: <Award className="w-5 h-5" />,
+    },
+    {
+      id: 'team',
+      label: 'Team',
+      href: '#team',
+      icon: <Briefcase className="w-5 h-5" />,
+    },
+  ];
+
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const target = document.querySelector(href);
@@ -35,7 +70,7 @@ export const Navbar = () => {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 overflow-x-clip ${
           isScrolled
             ? 'bg-cosmic-dark/80 backdrop-blur-xl border-b border-cosmic-border shadow-lg'
             : 'bg-transparent'
@@ -75,8 +110,15 @@ export const Navbar = () => {
               ))}
             </div>
 
-            {/* CTA Button + Mobile Menu Toggle */}
+            {/* CTA Button + Icon Dock + Mobile Menu Toggle */}
             <div className="flex items-center gap-4">
+              {/* Icon Dock - Mobile only */}
+              <HorizontalIconDock 
+                items={dockItems} 
+                direction="left"
+                className="md:hidden" 
+              />
+              
               <a
                 href="#register"
                 className="hidden sm:inline-flex items-center px-6 py-2.5 bg-acid-lime text-cosmic-dark font-bold rounded-lg hover:bg-acid-lime/90 transition-all duration-200 hover:scale-105"
