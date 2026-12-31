@@ -12,6 +12,7 @@ export interface EventInfo {
   tagline: string;
   presentedBy: string;
   participatingInstitutions: string[];
+  eligibility: string;
   dates: string;
   isoDate: string;
   keyMetrics: {
@@ -38,6 +39,7 @@ export const event: EventInfo = {
   tagline: 'Ideate • Innovate • Incubate — Innovate Today, Lead Tomorrow',
   presentedBy: 'Conducted by Guru Nanak University, Ibrahimpatnam, Hyderabad — UICSA Branch',
   participatingInstitutions: ['GNIT', 'GNITC', 'GNU'],
+  eligibility: 'Open to all students, innovators, and aspiring entrepreneurs across India — All colleges and universities welcome',
   dates: '22–23 January 2027',
   isoDate: '2027-01-22T09:00:00+05:30',
   keyMetrics: {

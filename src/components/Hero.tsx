@@ -140,10 +140,36 @@ export const Hero = () => {
                 <div className="absolute inset-0 bg-acid-lime/20 blur-2xl -z-10" />
               </div>
 
-              {/* Taglines */}
-              <p className="text-2xl sm:text-3xl lg:text-4xl text-slate-300 font-light leading-tight">
-                <MarkHighlight accent="lime">{event.tagline.split(' — ')[0]}</MarkHighlight>
-              </p>
+              {/* Taglines - Professional Technical Design */}
+              <div className="relative">
+                {/* IDEATE • INNOVATE • INCUBATE - Bold Technical */}
+                <div className="relative inline-flex items-center gap-3 sm:gap-4 bg-gradient-to-r from-cosmic-surface/80 via-cosmic-surface/60 to-transparent border border-cosmic-border rounded-xl px-6 py-4 backdrop-blur-md">
+                  {/* Animated circuit line */}
+                  <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-acid-lime to-transparent opacity-50" />
+                  
+                  <div className="flex items-center gap-3 sm:gap-4">
+                    <span className="text-2xl sm:text-3xl lg:text-5xl font-black tracking-wider text-acid-lime drop-shadow-[0_0_10px_rgba(198,246,57,0.5)]">
+                      IDEATE
+                    </span>
+                    <span className="text-electric-violet text-xl sm:text-2xl lg:text-4xl animate-pulse">●</span>
+                    <span className="text-2xl sm:text-3xl lg:text-5xl font-black tracking-wider text-electric-violet drop-shadow-[0_0_10px_rgba(124,58,237,0.5)]">
+                      INNOVATE
+                    </span>
+                    <span className="text-acid-lime text-xl sm:text-2xl lg:text-4xl animate-pulse" style={{ animationDelay: '0.5s' }}>●</span>
+                    <span className="text-2xl sm:text-3xl lg:text-5xl font-black tracking-wider text-acid-lime drop-shadow-[0_0_10px_rgba(198,246,57,0.5)]">
+                      INCUBATE
+                    </span>
+                  </div>
+                  
+                  {/* Bottom accent line */}
+                  <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-electric-violet to-transparent opacity-50" />
+                </div>
+                
+                {/* Glow effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-acid-lime/10 via-electric-violet/10 to-acid-lime/10 blur-xl -z-10" />
+              </div>
+
+              {/* Innovate Today, Lead Tomorrow */}
               <p className="text-lg sm:text-xl text-electric-violet font-semibold">
                 <MarkHighlight accent="violet">{event.tagline.split(' — ')[1]}</MarkHighlight>
               </p>
@@ -172,6 +198,27 @@ export const Hero = () => {
                 </div>
                 {/* Subtle glow */}
                 <div className="absolute inset-0 bg-electric-violet/10 blur-xl -z-10" />
+              </div>
+
+              {/* Eligibility - Open to All India */}
+              <div className="relative">
+                <div className="bg-gradient-to-r from-acid-lime/20 via-acid-lime/10 to-transparent border-l-4 border-electric-violet rounded-lg px-6 py-4 backdrop-blur-sm">
+                  <div className="flex items-start gap-3">
+                    <div className="flex-shrink-0">
+                      <svg className="w-5 h-5 text-acid-lime" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="text-xs text-slate-400 uppercase tracking-wider mb-1">Eligibility</p>
+                      <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                        {event.eligibility}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                {/* Subtle glow */}
+                <div className="absolute inset-0 bg-acid-lime/5 blur-xl -z-10" />
               </div>
             </div>
 
