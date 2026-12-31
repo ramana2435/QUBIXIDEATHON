@@ -83,8 +83,8 @@ export const SpeakersSection = () => {
               </span>
               {' '}and{' '}
               <span className="relative inline-block">
-                <span className="relative z-10 font-bold text-electric-violet">innovators</span>
-                <span className="absolute inset-0 bg-electric-violet/20 blur-lg animate-pulse" style={{ animationDelay: '0.5s' }} />
+                <span className="relative z-10 font-bold text-acid-lime">innovators</span>
+                <span className="absolute inset-0 bg-acid-lime/20 blur-lg animate-pulse" style={{ animationDelay: '0.5s' }} />
               </span>
               {' '}shaping the future of AI
             </p>
