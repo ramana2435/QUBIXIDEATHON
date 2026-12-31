@@ -3,7 +3,6 @@ import { Hero } from './components/Hero';
 import { TracksSection } from './components/TracksSection';
 import { SpeakersSection } from './components/SpeakersSection';
 import { ScheduleSection } from './components/ScheduleSection';
-import { SponsorsSection } from './components/SponsorsSection';
 import { TeamSection } from './components/TeamSection';
 import { FounderVideoBg } from './components/FounderVideoBg';
 import { RibbonConnector, ClosingCTA } from './components/ScrollChoreography';
@@ -24,7 +23,6 @@ function App() {
       <TracksSection />
       <SpeakersSection />
       <ScheduleSection />
-      <SponsorsSection />
       <TeamSection />
 
       {/* Closing CTA Band */}

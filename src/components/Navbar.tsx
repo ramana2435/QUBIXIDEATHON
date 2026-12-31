@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Menu, X, Users, Calendar, Award, Briefcase, Target } from 'lucide-react';
+import { Menu, X, Users, Calendar, Briefcase, Target } from 'lucide-react';
 import { MediaSlot } from './MediaSlot';
 import { HorizontalIconDock, type DockIconItem } from './HorizontalIconDock';
 import { event } from '../data/event';
@@ -17,7 +17,7 @@ export const Navbar = () => {
       setIsScrolled(window.scrollY > 20);
 
       // Detect active section based on scroll position
-      const sections = ['tracks', 'speakers', 'schedule', 'sponsors', 'team'];
+      const sections = ['tracks', 'speakers', 'schedule', 'team'];
       for (const sectionId of sections) {
         const element = document.getElementById(sectionId);
         if (element) {
@@ -49,7 +49,6 @@ export const Navbar = () => {
     { label: 'Tracks', href: '#tracks', id: 'tracks' },
     { label: 'Speakers', href: '#speakers', id: 'speakers' },
     { label: 'Schedule', href: '#schedule', id: 'schedule' },
-    { label: 'Sponsors', href: '#sponsors', id: 'sponsors' },
     { label: 'Team', href: '#team', id: 'team' },
   ];
 
@@ -72,12 +71,6 @@ export const Navbar = () => {
       label: 'Schedule',
       href: '#schedule',
       icon: <Calendar className="w-5 h-5" />,
-    },
-    {
-      id: 'sponsors',
-      label: 'Sponsors',
-      href: '#sponsors',
-      icon: <Award className="w-5 h-5" />,
     },
     {
       id: 'team',
