@@ -28,9 +28,9 @@ export const TracksSection = () => {
           {event.tracks.map((track, idx) => (
             <RevealOnScroll key={track.id} delay={idx * 100}>
               <div
-                className="group bg-cosmic-surface border border-cosmic-border rounded-xl p-8 hover:border-electric-violet hover:shadow-xl hover:shadow-electric-violet/20 transition-all duration-300 hover:-translate-y-2"
+                className="group bg-cosmic-surface border border-cosmic-border rounded-xl p-8 hover:border-electric-violet hover:shadow-xl hover:shadow-electric-violet/20 transition-all duration-300 hover:-translate-y-2 h-full flex flex-col"
               >
-                <div className="flex items-start gap-6">
+                <div className="flex items-start gap-6 h-full">
                   {/* Track Number */}
                   <div className="flex-shrink-0">
                     <div className="w-16 h-16 rounded-xl bg-electric-violet/20 border-2 border-electric-violet flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
@@ -39,7 +39,7 @@ export const TracksSection = () => {
                   </div>
 
                   {/* Track Content */}
-                  <div className="flex-1 space-y-3">
+                  <div className="flex-1 space-y-3 flex flex-col">
                     <h3 className="text-2xl font-bold text-acid-lime group-hover:text-electric-violet transition-colors duration-300">
                       {track.title}
                     </h3>
@@ -53,7 +53,7 @@ export const TracksSection = () => {
                         📍 {track.venue}
                       </span>
                     </div>
-                    <p className="text-slate-300 leading-relaxed">{track.description}</p>
+                    <p className="text-slate-300 leading-relaxed flex-grow">{track.description}</p>
                     
                     {/* Tech Stack Pills */}
                     <div className="flex flex-wrap gap-2 pt-2">
