@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Menu, X, Users, Calendar, Award, Briefcase, Target } from 'lucide-react';
 import { MediaSlot } from './MediaSlot';
 import { HorizontalIconDock, type DockIconItem } from './HorizontalIconDock';
@@ -7,21 +7,50 @@ import { event } from '../data/event';
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('tracks');
+  const [hoveredSection, setHoveredSection] = useState<string | null>(null);
+  const [pillStyle, setPillStyle] = useState({ left: 0, width: 0 });
+  const navLinksRef = useRef<{ [key: string]: HTMLAnchorElement | null }>({});
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+
+      // Detect active section based on scroll position
+      const sections = ['tracks', 'speakers', 'schedule', 'sponsors', 'team'];
+      for (const sectionId of sections) {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= 150 && rect.bottom >= 150) {
+            setActiveSection(sectionId);
+            break;
+          }
+        }
+      }
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    // Update pill position based on active or hovered section
+    const targetSection = hoveredSection || activeSection;
+    const targetLink = navLinksRef.current[targetSection];
+    if (targetLink) {
+      setPillStyle({
+        left: targetLink.offsetLeft,
+        width: targetLink.offsetWidth,
+      });
+    }
+  }, [activeSection, hoveredSection]);
+
   const navLinks = [
-    { label: 'Tracks', href: '#tracks' },
-    { label: 'Speakers', href: '#speakers' },
-    { label: 'Schedule', href: '#schedule' },
-    { label: 'Sponsors', href: '#sponsors' },
-    { label: 'Team', href: '#team' },
+    { label: 'Tracks', href: '#tracks', id: 'tracks' },
+    { label: 'Speakers', href: '#speakers', id: 'speakers' },
+    { label: 'Schedule', href: '#schedule', id: 'schedule' },
+    { label: 'Sponsors', href: '#sponsors', id: 'sponsors' },
+    { label: 'Team', href: '#team', id: 'team' },
   ];
 
   // Icon Dock Items
@@ -58,8 +87,9 @@ export const Navbar = () => {
     },
   ];
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, id: string) => {
     e.preventDefault();
+    setActiveSection(id);
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -96,18 +126,40 @@ export const Navbar = () => {
               />
             </div>
 
-            {/* Desktop Nav Links */}
+            {/* Desktop Nav Links - Sliding Glass Pill Track */}
             <div className="hidden md:flex items-center gap-8">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className="text-slate-300 hover:text-acid-lime transition-colors duration-200 font-medium"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {/* Pill Track Container */}
+              <nav className="relative bg-[#170C2E]/75 backdrop-blur-md border border-[#261447] rounded-full p-1">
+                {/* Animated Active Pill Indicator */}
+                <div
+                  className="absolute top-1 bottom-1 rounded-full bg-[#7C3AED]/35 border-t border-[#C6F639]/40 pointer-events-none transition-all duration-300 ease-out motion-reduce:transition-none"
+                  style={{
+                    left: `${pillStyle.left}px`,
+                    width: `${pillStyle.width}px`,
+                  }}
+                />
+
+                {/* Nav Links */}
+                <div className="relative flex items-center gap-1">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link.id}
+                      ref={(el) => (navLinksRef.current[link.id] = el)}
+                      href={link.href}
+                      onClick={(e) => handleNavClick(e, link.href, link.id)}
+                      onMouseEnter={() => setHoveredSection(link.id)}
+                      onMouseLeave={() => setHoveredSection(null)}
+                      className={`relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-200 motion-reduce:transition-none ${
+                        activeSection === link.id
+                          ? 'text-slate-50'
+                          : 'text-slate-400 hover:text-slate-200'
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </nav>
             </div>
 
             {/* CTA Button + Icon Dock + Mobile Menu Toggle */}
@@ -155,9 +207,9 @@ export const Navbar = () => {
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
               <a
-                key={link.href}
+                key={link.id}
                 href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
+                onClick={(e) => handleNavClick(e, link.href, link.id)}
                 className="text-lg text-slate-300 hover:text-acid-lime transition-colors py-2"
               >
                 {link.label}
