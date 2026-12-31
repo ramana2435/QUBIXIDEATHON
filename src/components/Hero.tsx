@@ -140,7 +140,15 @@ export const Hero = () => {
                 <div className="absolute inset-0 bg-acid-lime/20 blur-2xl -z-10" />
               </div>
 
-              {/* Conducted By - Prominent Badge Below Title */}
+              {/* Taglines */}
+              <p className="text-2xl sm:text-3xl lg:text-4xl text-slate-300 font-light leading-tight">
+                <MarkHighlight accent="lime">{event.tagline.split(' — ')[0]}</MarkHighlight>
+              </p>
+              <p className="text-lg sm:text-xl text-electric-violet font-semibold">
+                <MarkHighlight accent="violet">{event.tagline.split(' — ')[1]}</MarkHighlight>
+              </p>
+
+              {/* Conducted By - Prominent Badge After Taglines */}
               <div className="relative inline-block">
                 <div className="bg-gradient-to-r from-electric-violet/30 via-electric-violet/20 to-transparent border-l-4 border-acid-lime rounded-lg px-6 py-4 backdrop-blur-sm">
                   <div className="flex items-start gap-3">
@@ -165,14 +173,6 @@ export const Hero = () => {
                 {/* Subtle glow */}
                 <div className="absolute inset-0 bg-electric-violet/10 blur-xl -z-10" />
               </div>
-
-              {/* Taglines */}
-              <p className="text-2xl sm:text-3xl lg:text-4xl text-slate-300 font-light leading-tight">
-                <MarkHighlight accent="lime">{event.tagline.split(' — ')[0]}</MarkHighlight>
-              </p>
-              <p className="text-lg sm:text-xl text-electric-violet font-semibold">
-                <MarkHighlight accent="violet">{event.tagline.split(' — ')[1]}</MarkHighlight>
-              </p>
             </div>
 
             {/* Event Details */}
