@@ -36,7 +36,7 @@ export interface EventInfo {
 export const event: EventInfo = {
   name: 'QUBIX IDEATHON',
   tagline: 'Ideate • Innovate • Incubate — Innovate Today, Lead Tomorrow',
-  presentedBy: 'UICSA & NEXORA (TechNova Technical Club)',
+  presentedBy: 'Conducted by Guru Nanak University, Ibrahimpatnam, Hyderabad — UICSA Branch',
   participatingInstitutions: ['GNIT', 'GNITC', 'GNU'],
   dates: '22–23 January 2027',
   isoDate: '2027-01-22T09:00:00+05:30',
