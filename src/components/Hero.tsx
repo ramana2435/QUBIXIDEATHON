@@ -255,18 +255,6 @@ export const Hero = () => {
                 ))}
               </div>
             </div>
-
-            {/* Campus Pills */}
-            <div className="flex flex-wrap items-center gap-3">
-              {event.participatingInstitutions.map((campus, idx) => (
-                <span
-                  key={idx}
-                  className="px-4 py-2 bg-cosmic-surface border border-cosmic-border rounded-full text-sm text-slate-300 font-medium"
-                >
-                  {campus}
-                </span>
-              ))}
-            </div>
           </div>
 
           {/* Right Column - Video Stage (order-2 on mobile, order-2 on desktop) */}
