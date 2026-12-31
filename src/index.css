@@ -25,8 +25,23 @@ html, body {
   animation: gradient 8s ease infinite;
 }
 
+/* Shimmer animation for tagline */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 3s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-gradient {
+  .animate-gradient,
+  .animate-shimmer {
     animation: none !important;
   }
 }

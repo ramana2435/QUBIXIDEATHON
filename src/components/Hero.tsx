@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { Calendar, MapPin } from 'lucide-react';
-import { MarkHighlight } from './ScrollChoreography';
 import { event } from '../data/event';
 
 // Video Teaser Card Component - simplified to match working FounderVideoBg pattern
@@ -169,10 +168,23 @@ export const Hero = () => {
                 <div className="absolute inset-0 bg-gradient-to-r from-acid-lime/10 via-electric-violet/10 to-acid-lime/10 blur-xl -z-10" />
               </div>
 
-              {/* Innovate Today, Lead Tomorrow */}
-              <p className="text-lg sm:text-xl text-electric-violet font-semibold">
-                <MarkHighlight accent="violet">{event.tagline.split(' — ')[1]}</MarkHighlight>
-              </p>
+              {/* Innovate Today, Lead Tomorrow - Attractive Badge */}
+              <div className="relative">
+                <div className="inline-flex items-center gap-3 bg-gradient-to-r from-electric-violet/40 via-electric-violet/30 to-transparent border-2 border-electric-violet rounded-xl px-6 py-4 backdrop-blur-md">
+                  <div className="flex items-center gap-3">
+                    <svg className="w-6 h-6 text-acid-lime animate-pulse" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
+                    </svg>
+                    <span className="text-xl sm:text-2xl lg:text-3xl font-bold bg-gradient-to-r from-slate-50 via-electric-violet to-acid-lime bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(124,58,237,0.6)]">
+                      {event.tagline.split(' — ')[1]}
+                    </span>
+                  </div>
+                  {/* Shimmer effect */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer rounded-xl" />
+                </div>
+                {/* Glow */}
+                <div className="absolute inset-0 bg-electric-violet/20 blur-2xl -z-10" />
+              </div>
 
               {/* Conducted By - Prominent Badge After Taglines */}
               <div className="relative inline-block">
