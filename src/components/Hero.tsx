@@ -98,13 +98,6 @@ export const Hero = () => {
         <div className="flex flex-col lg:grid lg:grid-cols-2 gap-8 lg:gap-12 items-start lg:items-center">
           {/* Left Column - Content (order-1 on mobile, order-1 on desktop) */}
           <div className="space-y-6 lg:space-y-8 order-1 w-full">
-            {/* Presented By Badge */}
-            <div className="inline-flex items-center px-4 py-2 bg-electric-violet/20 border border-electric-violet/50 rounded-full">
-              <span className="text-sm text-electric-violet font-medium uppercase tracking-wide">
-                {event.presentedBy}
-              </span>
-            </div>
-
             {/* Main Title with Professional Technical Styling */}
             <div className="space-y-6">
               {/* QUBIX IDEATHON - Technical Border Frame */}
@@ -145,6 +138,32 @@ export const Hero = () => {
                 
                 {/* Glow effect */}
                 <div className="absolute inset-0 bg-acid-lime/20 blur-2xl -z-10" />
+              </div>
+
+              {/* Conducted By - Prominent Badge Below Title */}
+              <div className="relative inline-block">
+                <div className="bg-gradient-to-r from-electric-violet/30 via-electric-violet/20 to-transparent border-l-4 border-acid-lime rounded-lg px-6 py-4 backdrop-blur-sm">
+                  <div className="flex items-start gap-3">
+                    <div className="flex-shrink-0 w-1.5 h-1.5 bg-acid-lime rounded-full mt-2 animate-pulse" />
+                    <div>
+                      <p className="text-xs text-slate-400 uppercase tracking-wider mb-1">Conducted by</p>
+                      <p className="text-lg sm:text-xl lg:text-2xl font-bold text-slate-50 leading-tight">
+                        Guru Nanak University
+                      </p>
+                      <p className="text-sm sm:text-base text-electric-violet font-semibold mt-1">
+                        Ibrahimpatnam, Hyderabad
+                      </p>
+                      <div className="flex items-center gap-2 mt-2">
+                        <div className="h-px w-8 bg-gradient-to-r from-acid-lime to-transparent" />
+                        <p className="text-sm sm:text-base text-acid-lime font-bold uppercase tracking-wide">
+                          UICSA Branch
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {/* Subtle glow */}
+                <div className="absolute inset-0 bg-electric-violet/10 blur-xl -z-10" />
               </div>
 
               {/* Taglines */}
