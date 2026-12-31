@@ -1,4 +1,4 @@
-export type SpeakerCategory = 'Resource Person' | 'Jury' | 'Founder';
+export type SpeakerCategory = 'Resource Person';
 
 export interface Speaker {
   id: string;
@@ -93,16 +93,14 @@ export const speakers: Speaker[] = [
     imagePath: 'vamshi-krishna.webp',
     imageSlot: 'VAMSHI_PHOTO_SLOT',
   },
-
-  // Startup Founders
   {
     id: 'mahesh-dasireddy',
     name: 'Mahesh Dasireddy',
-    category: 'Founder',
-    role: 'Founder & Chief Executive Officer',
+    category: 'Resource Person',
+    role: 'Startup Founder & Resource Person',
     organization: 'KSR Datavizon',
     linkedin: 'https://linkedin.com/in/mahesh-dasireddy-06323252',
-    overview: 'Mahesh Dasireddy is the Founder and visionary leader of KSR Datavizon, an enterprise specializing in cutting-edge Data Science, Artificial Intelligence, and Sustainable Technology Solutions. With extensive industry expertise across VLSI, semiconductor technologies, scalable data pipelines, and emerging AI architectures, he has spearheaded impactful technological innovations and skill-development initiatives.',
+    overview: 'Mahesh Dasireddy is the Founder and visionary leader of KSR Datavizon, an enterprise specializing in cutting-edge Data Science, Artificial Intelligence, and Sustainable Technology Solutions. With extensive industry expertise across VLSI, semiconductor technologies, scalable data pipelines, and emerging AI architectures, he has spearheaded impactful technological innovations and skill-development initiatives. As both a founder and resource person, he guides students and startups in building AI-driven solutions.',
     expertise: [
       'AI & Machine Learning Enterprise Solutions',
       'Data Engineering, Scalable Analytics & Cloud Infrastructure',
@@ -113,27 +111,5 @@ export const speakers: Speaker[] = [
     workshopSession: 'Delivering an expert session on "How to Build Startups with AI" and "Industry Readiness in Emerging Technologies" on 22nd January 2027.',
     imagePath: 'mahesh-dasireddy.jpg',
     imageSlot: 'MAHESH_DASIREDDY_PHOTO_SLOT',
-  },
-
-  // Jury & Coming Soon
-  {
-    id: 'jury-announcement',
-    name: 'Jury Panel Lineup',
-    category: 'Jury',
-    role: 'Releasing Soon',
-    overview: 'Our distinguished jury panel will be announced soon. Stay tuned for updates.',
-    imagePath: 'jury-placeholder.webp',
-    imageSlot: 'JURY_ANNOUNCEMENT_SLOT',
-    comingSoon: true,
-  },
-  {
-    id: 'founder-announcement',
-    name: 'Guest Founders',
-    category: 'Founder',
-    role: 'Releasing Soon',
-    overview: 'Inspiring startup founders and entrepreneurs will be announced soon. Stay tuned for updates.',
-    imagePath: 'founder-placeholder.webp',
-    imageSlot: 'FOUNDER_ANNOUNCEMENT_SLOT',
-    comingSoon: true,
   },
 ];
