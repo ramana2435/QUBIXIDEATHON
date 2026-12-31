@@ -7,7 +7,7 @@ export const SpeakersSection = () => {
   const [selectedCategory, setSelectedCategory] = useState<SpeakerCategory | 'All'>('All');
   const [selectedSpeaker, setSelectedSpeaker] = useState<Speaker | null>(null);
 
-  const categories: Array<SpeakerCategory | 'All'> = ['All', 'Resource Person'];
+  const categories: Array<SpeakerCategory | 'All'> = ['All', 'Resource Person', 'Founder'];
 
   const filteredSpeakers =
     selectedCategory === 'All'

@@ -1,4 +1,4 @@
-export type SpeakerCategory = 'Resource Person';
+export type SpeakerCategory = 'Resource Person' | 'Founder';
 
 export interface Speaker {
   id: string;
@@ -93,14 +93,16 @@ export const speakers: Speaker[] = [
     imagePath: 'vamshi-krishna.webp',
     imageSlot: 'VAMSHI_PHOTO_SLOT',
   },
+
+  // Startup Founder
   {
     id: 'mahesh-dasireddy',
     name: 'Mahesh Dasireddy',
-    category: 'Resource Person',
-    role: 'Startup Founder & Resource Person',
+    category: 'Founder',
+    role: 'Founder & Chief Executive Officer',
     organization: 'KSR Datavizon',
     linkedin: 'https://linkedin.com/in/mahesh-dasireddy-06323252',
-    overview: 'Mahesh Dasireddy is the Founder and visionary leader of KSR Datavizon, an enterprise specializing in cutting-edge Data Science, Artificial Intelligence, and Sustainable Technology Solutions. With extensive industry expertise across VLSI, semiconductor technologies, scalable data pipelines, and emerging AI architectures, he has spearheaded impactful technological innovations and skill-development initiatives. As both a founder and resource person, he guides students and startups in building AI-driven solutions.',
+    overview: 'Mahesh Dasireddy is the Founder and visionary leader of KSR Datavizon, an enterprise specializing in cutting-edge Data Science, Artificial Intelligence, and Sustainable Technology Solutions. With extensive industry expertise across VLSI, semiconductor technologies, scalable data pipelines, and emerging AI architectures, he has spearheaded impactful technological innovations and skill-development initiatives.',
     expertise: [
       'AI & Machine Learning Enterprise Solutions',
       'Data Engineering, Scalable Analytics & Cloud Infrastructure',
