@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Calendar, MapPin, Users } from 'lucide-react';
 import { MarkHighlight } from './ScrollChoreography';
 import { event } from '../data/event';
@@ -6,11 +6,44 @@ import { event } from '../data/event';
 // Video Teaser Card Component with fallback
 const VideoTeaserCard = ({ videoSrc, posterSrc }: { videoSrc: string; posterSrc: string }) => {
   const [hasError, setHasError] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    // Try to play the video after a short delay (helps with mobile autoplay)
+    const playTimer = setTimeout(() => {
+      video.play().catch((err) => {
+        console.log('Autoplay prevented:', err);
+        // Autoplay prevented is not an error - video exists but needs user interaction
+        // Don't set hasError for autoplay prevention
+      });
+    }, 100);
+
+    return () => clearTimeout(playTimer);
+  }, []);
+
+  const handleError = (e: React.SyntheticEvent<HTMLVideoElement, Event>) => {
+    const video = e.currentTarget;
+    const error = video.error;
+    
+    // Only show fallback for actual network/decode errors, not autoplay issues
+    if (error && (error.code === MediaError.MEDIA_ERR_NETWORK || error.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED)) {
+      console.error('Video load error:', error);
+      setHasError(true);
+    }
+  };
+
+  const handleLoadedData = () => {
+    setHasError(false);
+  };
 
   return (
     <div className="relative aspect-video lg:aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#261447] shadow-2xl bg-cosmic-surface">
       {/* Video with poster - autoplays and loops */}
       <video
+        ref={videoRef}
         src={videoSrc}
         poster={posterSrc || undefined}
         autoPlay
@@ -18,15 +51,15 @@ const VideoTeaserCard = ({ videoSrc, posterSrc }: { videoSrc: string; posterSrc:
         muted
         playsInline
         preload="auto"
-        onError={() => setHasError(true)}
-        onLoadedData={() => setHasError(false)}
+        onError={handleError}
+        onLoadedData={handleLoadedData}
         className="w-full h-full object-cover"
         style={{ display: hasError ? 'none' : 'block' }}
       >
         <track kind="captions" />
       </video>
       
-      {/* Fallback UI only when video fails to load */}
+      {/* Fallback UI only when video actually fails to load */}
       {hasError && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-cosmic-surface">
           <div className="text-center space-y-4 p-6">
