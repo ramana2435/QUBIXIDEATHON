@@ -93,14 +93,12 @@ export const TracksSection = () => {
           ))}
         </div>
 
-        {/* Key Metrics Banner */}
-        <RevealOnScroll delay={400} className="mt-16 max-w-4xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        {/* Key Metrics Banner - Only Days and AI Tracks */}
+        <RevealOnScroll delay={400} className="mt-16 max-w-2xl mx-auto">
+          <div className="grid grid-cols-2 gap-6">
             {[
               { label: 'Days', value: event.keyMetrics.days },
               { label: 'AI Tracks', value: event.keyMetrics.tracks },
-              { label: 'Venues', value: event.keyMetrics.venues },
-              { label: 'Finalist Teams', value: event.keyMetrics.finalistTeams },
             ].map((metric, idx) => (
               <div
                 key={idx}
