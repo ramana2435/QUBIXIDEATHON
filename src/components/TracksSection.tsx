@@ -9,9 +9,19 @@ export const TracksSection = () => {
           <h2 className="text-4xl font-bold text-slate-50 mb-4">
             <MarkHighlight accent="lime">Event Tracks</MarkHighlight>
           </h2>
-          <p className="text-slate-300">
-            {event.keyMetrics.tracks} <MarkHighlight accent="violet">AI-focused tracks</MarkHighlight> across {event.keyMetrics.venues} venues
-          </p>
+          {/* AI Tracks - Highlighted and Attractive */}
+          <div className="inline-flex items-center gap-3 bg-gradient-to-r from-electric-violet/30 via-electric-violet/20 to-transparent border-l-4 border-acid-lime rounded-lg px-6 py-3 backdrop-blur-sm">
+            <div className="flex items-center gap-3">
+              <span className="text-2xl sm:text-3xl font-black tracking-wider bg-gradient-to-r from-acid-lime via-electric-violet to-acid-lime bg-clip-text text-transparent animate-gradient bg-[length:200%_auto]">
+                AI TRACKS
+              </span>
+              <div className="flex gap-1">
+                <div className="w-2 h-2 bg-acid-lime rounded-full animate-pulse" />
+                <div className="w-2 h-2 bg-electric-violet rounded-full animate-pulse" style={{ animationDelay: '0.3s' }} />
+                <div className="w-2 h-2 bg-acid-lime rounded-full animate-pulse" style={{ animationDelay: '0.6s' }} />
+              </div>
+            </div>
+          </div>
         </RevealOnScroll>
 
         <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
