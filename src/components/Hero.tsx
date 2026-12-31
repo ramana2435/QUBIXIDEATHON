@@ -131,11 +131,49 @@ export const Hero = () => {
               </span>
             </div>
 
-            {/* Main Title */}
-            <div className="space-y-4">
-              <h1 className="text-5xl sm:text-6xl lg:text-8xl font-bold text-acid-lime tracking-tight leading-none">
-                {event.name}
-              </h1>
+            {/* Main Title with Professional Technical Styling */}
+            <div className="space-y-6">
+              {/* QUBIX IDEATHON - Technical Border Frame */}
+              <div className="relative inline-block">
+                {/* Animated corner borders */}
+                <div className="absolute -top-2 -left-2 w-16 h-16 border-l-4 border-t-4 border-acid-lime rounded-tl-lg" />
+                <div className="absolute -top-2 -right-2 w-16 h-16 border-r-4 border-t-4 border-electric-violet rounded-tr-lg" />
+                <div className="absolute -bottom-2 -left-2 w-16 h-16 border-l-4 border-b-4 border-electric-violet rounded-bl-lg" />
+                <div className="absolute -bottom-2 -right-2 w-16 h-16 border-r-4 border-b-4 border-acid-lime rounded-br-lg" />
+                
+                {/* Main title with gradient and glow */}
+                <div className="relative px-8 py-6 bg-gradient-to-br from-cosmic-dark via-cosmic-surface to-cosmic-dark border-2 border-cosmic-border rounded-xl">
+                  {/* Background tech pattern */}
+                  <div className="absolute inset-0 opacity-10">
+                    <div className="absolute inset-0" style={{
+                      backgroundImage: `repeating-linear-gradient(90deg, #7C3AED 0px, transparent 1px, transparent 20px),
+                                       repeating-linear-gradient(0deg, #C6F639 0px, transparent 1px, transparent 20px)`
+                    }} />
+                  </div>
+                  
+                  {/* Title text */}
+                  <h1 className="relative text-5xl sm:text-6xl lg:text-8xl font-bold tracking-tight leading-none">
+                    <span className="block bg-gradient-to-r from-acid-lime via-electric-violet to-acid-lime bg-clip-text text-transparent animate-gradient bg-[length:200%_auto]">
+                      QUBIX IDEATHON
+                    </span>
+                  </h1>
+                  
+                  {/* Accent line */}
+                  <div className="mt-4 h-1 bg-gradient-to-r from-transparent via-acid-lime to-transparent" />
+                  
+                  {/* Tech decorations */}
+                  <div className="absolute top-2 right-2 flex gap-1">
+                    <div className="w-2 h-2 bg-acid-lime rounded-full animate-pulse" />
+                    <div className="w-2 h-2 bg-electric-violet rounded-full animate-pulse" style={{ animationDelay: '0.5s' }} />
+                    <div className="w-2 h-2 bg-acid-lime rounded-full animate-pulse" style={{ animationDelay: '1s' }} />
+                  </div>
+                </div>
+                
+                {/* Glow effect */}
+                <div className="absolute inset-0 bg-acid-lime/20 blur-2xl -z-10" />
+              </div>
+
+              {/* Taglines */}
               <p className="text-2xl sm:text-3xl lg:text-4xl text-slate-300 font-light leading-tight">
                 <MarkHighlight accent="lime">{event.tagline.split(' — ')[0]}</MarkHighlight>
               </p>
