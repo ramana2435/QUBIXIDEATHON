@@ -3,61 +3,35 @@ import { Calendar, MapPin, Users } from 'lucide-react';
 import { MarkHighlight } from './ScrollChoreography';
 import { event } from '../data/event';
 
-// Video Teaser Card Component with fallback
-const VideoTeaserCard = ({ videoSrc, posterSrc }: { videoSrc: string; posterSrc: string }) => {
+// Video Teaser Card Component - simplified to match working FounderVideoBg pattern
+const VideoTeaserCard = ({ videoSrc }: { videoSrc: string }) => {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [hasError, setHasError] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    // Try to play the video after a short delay (helps with mobile autoplay)
-    const playTimer = setTimeout(() => {
-      video.play().catch((err) => {
-        console.log('Autoplay prevented:', err);
-        // Autoplay prevented is not an error - video exists but needs user interaction
-        // Don't set hasError for autoplay prevention
-      });
-    }, 100);
-
-    return () => clearTimeout(playTimer);
-  }, []);
-
-  const handleError = (e: React.SyntheticEvent<HTMLVideoElement, Event>) => {
-    const video = e.currentTarget;
-    const error = video.error;
-    
-    // Only show fallback for actual network/decode errors, not autoplay issues
-    if (error && (error.code === MediaError.MEDIA_ERR_NETWORK || error.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED)) {
-      console.error('Video load error:', error);
-      setHasError(true);
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced && videoRef.current) {
+      videoRef.current.pause();
     }
-  };
-
-  const handleLoadedData = () => {
-    setHasError(false);
-  };
+  }, []);
 
   return (
     <div className="relative aspect-video lg:aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#261447] shadow-2xl bg-cosmic-surface">
-      {/* Video with poster - autoplays and loops */}
-      <video
-        ref={videoRef}
-        src={videoSrc}
-        poster={posterSrc || undefined}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-        onError={handleError}
-        onLoadedData={handleLoadedData}
-        className="w-full h-full object-cover"
-        style={{ display: hasError ? 'none' : 'block' }}
-      >
-        <track kind="captions" />
-      </video>
+      {!hasError && (
+        <video
+          ref={videoRef}
+          className="w-full h-full object-cover"
+          src={videoSrc}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          onError={() => setHasError(true)}
+        >
+          <track kind="captions" />
+        </video>
+      )}
       
       {/* Fallback UI only when video actually fails to load */}
       {hasError && (
@@ -237,7 +211,6 @@ export const Hero = () => {
           <div className="relative order-2 w-full">
             <VideoTeaserCard
               videoSrc={event.heroMedia.teaserVideo.path}
-              posterSrc={event.heroMedia.posterImage}
             />
             {/* Glow Effect */}
             <div className="absolute -inset-4 bg-electric-violet/20 blur-3xl -z-10 rounded-full" />
