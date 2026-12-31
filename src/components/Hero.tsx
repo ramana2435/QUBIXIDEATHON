@@ -280,23 +280,23 @@ export const Hero = () => {
         </div>
       </div>
 
-      {/* Kinetic Marquee Strip */}
-      <div className="absolute bottom-0 left-0 right-0 overflow-hidden border-t-2 border-electric-violet/30 bg-cosmic-surface/50 backdrop-blur-sm">
+      {/* Kinetic Marquee Strip - Bold Technical Style */}
+      <div className="absolute bottom-0 left-0 right-0 overflow-hidden border-t-2 border-electric-violet/30 bg-cosmic-surface/80 backdrop-blur-md">
         <div className="marquee-container">
           <div className="marquee-content">
-            {Array(4)
+            {Array(6)
               .fill(null)
               .map((_, i) => (
                 <span
                   key={i}
-                  className="inline-flex items-center gap-4 sm:gap-8 text-lg sm:text-2xl font-bold whitespace-nowrap px-4 sm:px-8"
+                  className="inline-flex items-center gap-3 sm:gap-6 text-2xl sm:text-3xl lg:text-4xl font-black tracking-wider whitespace-nowrap px-6 sm:px-10"
                 >
-                  <span className="text-acid-lime">IDEATE</span>
-                  <span className="text-electric-violet">✦</span>
-                  <span className="text-acid-lime">INNOVATE</span>
-                  <span className="text-electric-violet">✦</span>
-                  <span className="text-acid-lime">INCUBATE</span>
-                  <span className="text-electric-violet">✦</span>
+                  <span className="text-acid-lime drop-shadow-[0_0_8px_rgba(198,246,57,0.6)]">IDEATE</span>
+                  <span className="text-electric-violet text-xl sm:text-2xl">●</span>
+                  <span className="text-electric-violet drop-shadow-[0_0_8px_rgba(124,58,237,0.6)]">INNOVATE</span>
+                  <span className="text-acid-lime text-xl sm:text-2xl">●</span>
+                  <span className="text-acid-lime drop-shadow-[0_0_8px_rgba(198,246,57,0.6)]">INCUBATE</span>
+                  <span className="text-electric-violet text-xl sm:text-2xl">●</span>
                 </span>
               ))}
           </div>
