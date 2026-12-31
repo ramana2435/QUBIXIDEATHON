@@ -29,13 +29,66 @@ export const SpeakersSection = () => {
   return (
     <section id="speakers" className="border-b border-cosmic-border py-20 relative z-10">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-slate-50 mb-4">
-            Resource Persons & Special Guests
-          </h2>
-          <p className="text-slate-400">
-            Learn from industry experts and innovators shaping the future of AI
-          </p>
+        {/* Animated Title with Spectacular Highlighting */}
+        <div className="text-center mb-6">
+          <div className="relative inline-block">
+            {/* Animated glow pulses */}
+            <div className="absolute -inset-8 bg-gradient-to-r from-acid-lime/30 via-electric-violet/30 to-acid-lime/30 rounded-3xl blur-3xl animate-pulse opacity-60" />
+            <div className="absolute -inset-6 bg-gradient-to-r from-electric-violet/40 via-acid-lime/40 to-electric-violet/40 rounded-3xl blur-2xl animate-pulse opacity-50" style={{ animationDelay: '0.5s' }} />
+            
+            {/* Main title container */}
+            <div className="relative bg-gradient-to-br from-cosmic-surface/90 via-cosmic-dark/80 to-cosmic-surface/90 backdrop-blur-xl rounded-2xl border-4 border-transparent p-8 overflow-hidden">
+              {/* Animated border gradient */}
+              <div className="absolute inset-0 rounded-2xl" style={{
+                background: 'linear-gradient(90deg, #C6F639, #7C3AED, #C6F639)',
+                backgroundSize: '200% 100%',
+                animation: 'gradient 8s ease infinite',
+                padding: '4px',
+                WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                WebkitMaskComposite: 'xor',
+                maskComposite: 'exclude'
+              }} />
+              
+              {/* Title text with multiple effects */}
+              <h2 className="relative text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                <span className="block bg-gradient-to-r from-acid-lime via-white to-electric-violet bg-clip-text text-transparent animate-gradient bg-[length:200%_auto] drop-shadow-[0_0_30px_rgba(198,246,57,0.8)]">
+                  Resource Persons &
+                </span>
+                <span className="block bg-gradient-to-r from-electric-violet via-acid-lime to-white bg-clip-text text-transparent animate-gradient bg-[length:200%_auto] mt-2 drop-shadow-[0_0_30px_rgba(124,58,237,0.8)]">
+                  Special Guests
+                </span>
+              </h2>
+              
+              {/* Animated accent lines */}
+              <div className="absolute top-4 left-4 w-16 h-1 bg-gradient-to-r from-acid-lime to-transparent animate-shimmer" />
+              <div className="absolute bottom-4 right-4 w-16 h-1 bg-gradient-to-l from-electric-violet to-transparent animate-shimmer" style={{ animationDelay: '0.5s' }} />
+              
+              {/* Corner decorations */}
+              <div className="absolute top-0 left-0 w-6 h-6 border-t-4 border-l-4 border-acid-lime rounded-tl-xl animate-pulse" />
+              <div className="absolute top-0 right-0 w-6 h-6 border-t-4 border-r-4 border-electric-violet rounded-tr-xl animate-pulse" style={{ animationDelay: '0.3s' }} />
+              <div className="absolute bottom-0 left-0 w-6 h-6 border-b-4 border-l-4 border-electric-violet rounded-bl-xl animate-pulse" style={{ animationDelay: '0.6s' }} />
+              <div className="absolute bottom-0 right-0 w-6 h-6 border-b-4 border-r-4 border-acid-lime rounded-br-xl animate-pulse" style={{ animationDelay: '0.9s' }} />
+            </div>
+          </div>
+        </div>
+
+        {/* Subtitle with highlight animation */}
+        <div className="text-center mb-16">
+          <div className="relative inline-block">
+            <p className="text-lg sm:text-xl lg:text-2xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
+              Learn from{' '}
+              <span className="relative inline-block">
+                <span className="relative z-10 font-bold text-acid-lime">industry experts</span>
+                <span className="absolute inset-0 bg-acid-lime/20 blur-lg animate-pulse" />
+              </span>
+              {' '}and{' '}
+              <span className="relative inline-block">
+                <span className="relative z-10 font-bold text-electric-violet">innovators</span>
+                <span className="absolute inset-0 bg-electric-violet/20 blur-lg animate-pulse" style={{ animationDelay: '0.5s' }} />
+              </span>
+              {' '}shaping the future of AI
+            </p>
+          </div>
         </div>
 
         {/* Category Filter Pills */}
