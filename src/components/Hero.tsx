@@ -235,14 +235,35 @@ export const Hero = () => {
             </div>
 
             {/* Event Details */}
-            <div className="flex flex-wrap items-center gap-6 text-slate-400">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-slate-400">
               <div className="flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-electric-violet" />
-                <span className="font-mono font-semibold text-slate-300">{event.dates}</span>
+                <span className="font-mono font-semibold text-slate-300 text-sm sm:text-base">{event.dates}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <svg className="w-5 h-5 text-electric-violet" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" strokeWidth="2"/>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6l4 2"/>
+                </svg>
+                <span className="font-mono font-semibold text-slate-300 text-sm sm:text-base">{event.timings}</span>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-electric-violet" />
-                <span>{event.venueDetails}</span>
+                <span className="text-sm sm:text-base">{event.venueDetails}</span>
+              </div>
+            </div>
+
+            {/* Prize Pool & Registration */}
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div className="bg-gradient-to-br from-electric-violet/20 to-electric-violet/5 border-2 border-electric-violet/30 rounded-xl p-4 sm:p-5">
+                <p className="text-xs text-slate-400 uppercase tracking-wider mb-1">Total Prize Pool</p>
+                <p className="text-3xl sm:text-4xl font-bold text-acid-lime mb-1">{event.prizePool.total}</p>
+                <p className="text-xs sm:text-sm text-slate-300">{event.prizePool.description}</p>
+              </div>
+              <div className="bg-gradient-to-br from-acid-lime/20 to-acid-lime/5 border-2 border-acid-lime/30 rounded-xl p-4 sm:p-5">
+                <p className="text-xs text-slate-400 uppercase tracking-wider mb-1">Registration Fee</p>
+                <p className="text-3xl sm:text-4xl font-bold text-electric-violet mb-1">{event.registrationFee}</p>
+                <p className="text-xs sm:text-sm text-slate-300">Per student entry</p>
               </div>
             </div>
 

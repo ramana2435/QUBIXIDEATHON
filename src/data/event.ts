@@ -15,6 +15,12 @@ export interface EventInfo {
   eligibility: string;
   dates: string;
   isoDate: string;
+  timings: string;
+  prizePool: {
+    total: string;
+    description: string;
+  };
+  registrationFee: string;
   keyMetrics: {
     days: number;
     tracks: number;
@@ -42,6 +48,12 @@ export const event: EventInfo = {
   eligibility: 'Open to all students, innovators, and aspiring entrepreneurs across India — All colleges and universities welcome',
   dates: '22–23 January 2027',
   isoDate: '2027-01-22T09:00:00+05:30',
+  timings: '9:30 AM - 4:00 PM',
+  prizePool: {
+    total: '₹12,000',
+    description: 'Total prize pool divided across 4 AI domains',
+  },
+  registrationFee: '₹150 per student',
   keyMetrics: {
     days: 2,
     tracks: 4,
