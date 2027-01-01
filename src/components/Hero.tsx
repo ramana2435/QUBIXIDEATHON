@@ -142,20 +142,20 @@ export const Hero = () => {
               {/* Taglines - Professional Technical Design */}
               <div className="relative w-full">
                 {/* IDEATE • INNOVATE • INCUBATE - Bold Technical */}
-                <div className="relative inline-flex items-center gap-2 sm:gap-3 lg:gap-4 bg-gradient-to-r from-cosmic-surface/80 via-cosmic-surface/60 to-transparent border border-cosmic-border rounded-xl px-4 sm:px-6 py-3 sm:py-4 backdrop-blur-md max-w-full overflow-hidden">
+                <div className="relative inline-flex items-center gap-2 sm:gap-3 lg:gap-4 bg-gradient-to-r from-cosmic-surface/80 via-cosmic-surface/60 to-transparent border border-cosmic-border rounded-xl px-3 sm:px-6 py-3 sm:py-4 backdrop-blur-md max-w-full overflow-hidden">
                   {/* Animated circuit line */}
                   <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-acid-lime to-transparent opacity-50" />
                   
-                  <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 flex-wrap">
-                    <span className="text-xl sm:text-2xl lg:text-4xl font-black tracking-wider text-acid-lime drop-shadow-[0_0_10px_rgba(198,246,57,0.5)]">
+                  <div className="flex items-center gap-1.5 sm:gap-3 lg:gap-4 flex-nowrap">
+                    <span className="text-sm sm:text-2xl lg:text-4xl font-black tracking-wide sm:tracking-wider text-acid-lime drop-shadow-[0_0_10px_rgba(198,246,57,0.5)] whitespace-nowrap">
                       IDEATE
                     </span>
-                    <span className="text-electric-violet text-lg sm:text-xl lg:text-3xl animate-pulse">●</span>
-                    <span className="text-xl sm:text-2xl lg:text-4xl font-black tracking-wider text-electric-violet drop-shadow-[0_0_10px_rgba(124,58,237,0.5)]">
+                    <span className="text-electric-violet text-xs sm:text-xl lg:text-3xl animate-pulse">●</span>
+                    <span className="text-sm sm:text-2xl lg:text-4xl font-black tracking-wide sm:tracking-wider text-electric-violet drop-shadow-[0_0_10px_rgba(124,58,237,0.5)] whitespace-nowrap">
                       INNOVATE
                     </span>
-                    <span className="text-acid-lime text-lg sm:text-xl lg:text-3xl animate-pulse" style={{ animationDelay: '0.5s' }}>●</span>
-                    <span className="text-xl sm:text-2xl lg:text-4xl font-black tracking-wider text-acid-lime drop-shadow-[0_0_10px_rgba(198,246,57,0.5)]">
+                    <span className="text-acid-lime text-xs sm:text-xl lg:text-3xl animate-pulse" style={{ animationDelay: '0.5s' }}>●</span>
+                    <span className="text-sm sm:text-2xl lg:text-4xl font-black tracking-wide sm:tracking-wider text-acid-lime drop-shadow-[0_0_10px_rgba(198,246,57,0.5)] whitespace-nowrap">
                       INCUBATE
                     </span>
                   </div>
